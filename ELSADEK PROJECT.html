@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>لعبة النرد البسيطة</title>
+    <style>
+        body { text-align: center; font-family: Arial; padding: 20px; }
+        .board { display: grid; grid-template-columns: repeat(10, 30px); gap: 2px; margin: 20px auto; width: fit-content; }
+        .cell { width: 30px; height: 30px; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; }
+        .current { background-color: #4CAF50; color: white; }
+        .dice { font-size: 50px; margin: 20px; cursor: pointer; }
+        button { padding: 10px 20px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h2>لعبة النرد البسيطة</h2>
+    <div>الموقع: <span id="pos">1</span> | الرميات: <span id="rolls">0</span></div>
+    <div class="board" id="board"></div>
+    <div class="dice" id="dice" onclick="roll()">🎲</div>
+    <button onclick="reset()">إعادة</button>
+    <div id="msg"></div>
+
+    <script>
+        let pos = 1, rolls = 0, board = document.getElementById("board");
+        
+        // إنشاء اللوحة
+        for(let i = 1; i <= 100; i++) {
+            let cell = document.createElement("div");
+            cell.className = "cell";
+            cell.id = "c" + i;
+            cell.textContent = i === 1 ? "●" : "";
+            board.appendChild(cell);
+        }
+        
+        function roll() {
+            if(pos >= 100) return;
+            let dice = Math.floor(Math.random() * 6) + 1;
+            document.getElementById("dice").textContent = ["⚀","⚁","⚂","⚃","⚄","⚅"][dice-1];
+            
+            document.getElementById("c" + pos).textContent = "";
+            pos += dice;
+            if(pos > 100) pos = 100 - (pos - 100);
+            
+            document.getElementById("c" + pos).className = "cell current";
+            document.getElementById("c" + pos).textContent = "●";
+            document.getElementById("pos").textContent = pos;
+            document.getElementById("rolls").textContent = ++rolls;
+            
+            document.getElementById("msg").textContent = "رميت: " + dice;
+            if(pos === 100) document.getElementById("msg").textContent = "🎉 فوز!";
+        }
+        
+        function reset() {
+            document.getElementById("c" + pos).className = "cell";
+            document.getElementById("c" + pos).textContent = "";
+            pos = 1; rolls = 0;
+            document.getElementById("c1").className = "cell current";
+            document.getElementById("c1").textContent = "●";
+            document.getElementById("pos").textContent = "1";
+            document.getElementById("rolls").textContent = "0";
+            document.getElementById("dice").textContent = "🎲";
+            document.getElementById("msg").textContent = "";
+        }
+    </script>
+</body>
+</html>
